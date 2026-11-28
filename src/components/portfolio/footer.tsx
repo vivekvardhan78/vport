@@ -34,7 +34,7 @@ export function Footer({ profile, socialLinks }: FooterProps) {
             </a>
           ))}
           <Link href="/admin" className="transition-colors hover:text-foreground">
-            Admin Portal
+            
           </Link>
           <span>© {year}</span>
         </div>
