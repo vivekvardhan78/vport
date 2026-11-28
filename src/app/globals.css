@@ -1,0 +1,97 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 225 33% 98%;
+    --foreground: 224 45% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 224 45% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 224 45% 11%;
+    --primary: 239 84% 62%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 226 30% 94%;
+    --secondary-foreground: 224 40% 18%;
+    --muted: 226 25% 93%;
+    --muted-foreground: 224 16% 42%;
+    --accent: 250 84% 65%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 226 24% 88%;
+    --input: 226 24% 86%;
+    --ring: 239 84% 62%;
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    --background: 226 55% 5%;
+    --foreground: 220 30% 96%;
+    --card: 224 46% 8%;
+    --card-foreground: 220 30% 96%;
+    --popover: 224 46% 8%;
+    --popover-foreground: 220 30% 96%;
+    --primary: 235 89% 68%;
+    --primary-foreground: 226 55% 6%;
+    --secondary: 225 36% 13%;
+    --secondary-foreground: 220 25% 90%;
+    --muted: 225 32% 13%;
+    --muted-foreground: 222 18% 64%;
+    --accent: 258 84% 70%;
+    --accent-foreground: 226 55% 6%;
+    --border: 225 30% 16%;
+    --input: 225 30% 18%;
+    --ring: 235 89% 68%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased selection:bg-primary/20 selection:text-primary;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-heading), var(--font-sans), system-ui, sans-serif;
+  }
+}
+
+/* Fine architectural grid with very low opacity */
+.bg-fine-grid {
+  background-image:
+    linear-gradient(to right, hsl(var(--foreground) / 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, hsl(var(--foreground) / 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Sleek scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground) / 0.25);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.45);
+}
